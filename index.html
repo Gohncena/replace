@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Redirect Tool</title>
+</head>
+<body>
+
+    <h1>Current Tab Navigator</h1>
+
+    <p>Enter the URL you wish to navigate to and click 'Go'. This will replace the current page.</p>
+
+    <input type="url" id="urlInput" placeholder="e.g., https://www.google.com" size="50">
+    <button id="navigateButton">Go</button>
+
+    <script>
+        document.getElementById('navigateButton').addEventListener('click', function() {
+            const urlInput = document.getElementById('urlInput');
+            let url = urlInput.value.trim();
+
+            if (url) {
+                // Simple validation: If the URL doesn't start with a protocol, assume http://
+                // This makes the navigation more robust since window.location.href expects a full URL.
+                if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                    url = 'http://' + url;
+                }
+
+                // Redirect the current window to the new URL
+                window.location.href = url;
+            }
+        });
+    </script>
+
+</body>
+</html>
